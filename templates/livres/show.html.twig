@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail{% endblock %}
+
+{% block body %}
+    <h1>Détail du livre</h1>
+<div class="row">
+    <div class="col-5">
+       <div class="card">
+           <div class="card-header">
+               <H5>{{ livre.titre }} ({{ livre.prix }}DT)</H5>
+
+           </div>
+           <div class="card-body">
+               <img src="{{ livre.image }}" class="img-fluid" alt="photo">
+           </div>
+       </div>
+    </div>
+    <div class="col">
+        <h4>Editeur: {{ livre.editeur }}</h4>
+        <h4>Date d'édition: {{ livre.dateEdition|date('d-m-Y') }}</h4>
+        <p>{{ livre.resume }}</p>
+        {% if livre.qte==0 %}
+            <span class="badge bg-danger">En repture de stock</span>
+            {% else %}
+                <span class="badge bg-success">Quantité disponible :{{ livre.qte }}</span>
+        {% endif %}
+
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}
