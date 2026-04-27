@@ -7,13 +7,34 @@
         <div class="collapse navbar-collapse" id="navbarColor01">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('livres') }}">Accueil
+                    <a class="nav-link" href="{{ url('admin_livres') }}">Accueil
                         <span class="visually-hidden">(current)</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('livres_lister') }}">Nos Livres</a>
+                    <a class="nav-link" href="{{ url('admin_livres_lister') }}">Nos Livres</a>
                 </li>
+
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Panier
+                        <span class="visually-hidden">(current)</span>
+                    </a>
+                </li>
+                {% if app.user %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('app_logout') }}">Se déconnecter</a>
+                </li>
+                    {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('app_register') }}">S'inscrire</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('app_login') }}">Se connecter</a>
+                </li>
+                {% endif %}
 
             </ul>
 

@@ -2,7 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Categories;
 use App\Entity\Livres;
+use App\Form\AddLivreType;
+use App\Form\CategorieType;
 use App\Repository\LivresRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -10,7 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-
+#[Route('/admin', name: 'admin_')]
 final class LivresController extends AbstractController
 {
     #[Route('/livres', name: 'livres')]
@@ -43,22 +46,29 @@ final class LivresController extends AbstractController
         ]);
     }
     #[Route('/livres/add', name: 'livres_add')]
-    public function add(EntityManagerInterface $em): Response
-    {
-        $livre = new Livres();
-        $livre->setTitre('titre 5')
-               ->setSlug('titre-5')
-               ->setResume('resume 5')
-            ->setEditeur('editeur 5')
-            ->setDateEdition(new \DateTime('2025-02-06'))
-            ->setPrix(random_int(10,200))
-            ->setQte(random_int(1,200))
-            ->setImage('https://picsum.photos/400/?id=5')
-            ->setIsbn('111111111111111');
-        $em->persist($livre);
-        $em->flush();
-        return $this->redirectToRoute('livres_lister');
+    public function add(Request $resquest,EntityManagerInterface $em): Response
+    {    $livre=new Livres();
+        $form=$this->createForm(AddLivreType::class, $livre);
+        $form->handleRequest($resquest); //lier l'objet form à l'objet request
+        if ($form->isSubmitted()&& $form->isValid()) {
 
+            try {
+                $cat = $form->getData();
+                //2persister et flush
+                $em->persist($livre);
+                $em->flush();
+                $this->addFlash('success', "Insertion réussie");
+
+                return $this->redirectToRoute('livres_lister');
+            }
+            catch (\Exception $e){
+                $this->addFlash('danger', $e->getMessage());
+            }
+
+
+        }
+
+        return $this->render('Livres/add.html.twig', ['f'=>$form]);
     }
     #[Route('/livres/delete/{id}', name: 'livres_delete')]
     public function delete(EntityManagerInterface $em,Livres $livre): Response
